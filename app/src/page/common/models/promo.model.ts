@@ -6,6 +6,9 @@ export class Promo {
   promo: number;
 
   @Field()
+  name: string;
+
+  @Field()
   beginAt: Date;
 
   @Field()

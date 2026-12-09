@@ -39,7 +39,7 @@ export class HomeUserResolver {
   async monthlyAliveUserCountRecordsFromStart(
     @Args() { first }: GetHomeUserAliveUserCountRecordsFromStartArgs,
   ) {
-    const start = new DateWrapper('2020-02-24T04:42:00.000+00:00')
+    const start = new DateWrapper('2024-02-26T00:00:00.000+00:00')
       .startOfMonth()
       .toDate();
 

@@ -36,7 +36,7 @@ export class DailyTeamCloseClountDaoImpl implements DailyTeamCloseCountDao {
           count: 1,
         },
         {
-          sort: { _id: 1 },
+          sort: { date: 1 },
         },
       )
       .lean();

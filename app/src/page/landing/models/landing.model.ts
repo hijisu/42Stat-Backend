@@ -18,6 +18,6 @@ export class Landing {
   @Field()
   evalCount: number;
 
-  @Field()
-  trendingProject: ProjectRank;
+  @Field(() => ProjectRank, { nullable: true })
+  trendingProject: ProjectRank | null;
 }

@@ -1,7 +1,9 @@
+import { ApolloServerPluginLandingPageDisabled } from '@apollo/server/plugin/disabled';
+import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { CacheModule } from '@nestjs/cache-manager';
 import { Module } from '@nestjs/common';
-import { ConfigModule, type ConfigType } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ScheduleModule } from '@nestjs/schedule';
 import { join } from 'path';
@@ -65,11 +67,23 @@ import { TeamInfoModule } from './page/teamInfo/teamInfo.module';
     }),
     ScheduleModule.forRoot(),
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
-      inject: [RUNTIME_CONFIG.KEY],
       driver: ApolloDriver,
-      useFactory: (runtimeConfig: ConfigType<typeof RUNTIME_CONFIG>) => {
+      useFactory: () => {
         return {
-          includeStacktraceInErrorResponses: runtimeConfig.PROD ? false : true,
+          // 공개 도메인에 노출되는 서비스이므로, 개발 편의를 위해 명시적으로
+          // ENABLE_STACKTRACE=true 를 켠 경우가 아니면 항상 끕니다.
+          // (기존 PROD 여부만으로 판단하면, AWS 없이 운영하는 LOCAL 모드
+          // 배포에서도 스택 트레이스가 그대로 노출되는 문제가 있었습니다.)
+          includeStacktraceInErrorResponses:
+            process.env.ENABLE_STACKTRACE === 'true',
+          // @nestjs/graphql 이 기본으로 켜는 legacy GraphQL Playground 를 끕니다.
+          playground: false,
+          // Apollo Sandbox/Playground 도 같은 이유로 기본은 꺼둡니다.
+          plugins: [
+            process.env.ENABLE_STACKTRACE === 'true'
+              ? ApolloServerPluginLandingPageLocalDefault()
+              : ApolloServerPluginLandingPageDisabled(),
+          ],
           buildSchemaOptions: {
             numberScalarMode: 'integer',
           },

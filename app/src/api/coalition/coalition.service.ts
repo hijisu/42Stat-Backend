@@ -26,35 +26,14 @@ export class CoalitionService {
   daoToDto(dao: coalition): Coalition {
     return {
       ...dao,
-      coverUrl: this.coverUrlById(dao.id),
+      // 42 API 에서 직접 수집한 실제 CDN URL 을 그대로 사용합니다.
+      // 값이 없을 때만 우리 CDN_BASE 의 fallback 이미지로 대체합니다.
+      coverUrl: dao.coverUrl || `${this.cdnConfig.COALITION}/fallback/cover.webp`,
       // todo: deprecated at v0.9.0
-      imageUrl: this.imageUrlById(dao.id),
-      imgUrl: this.imageUrlById(dao.id),
+      imageUrl: dao.imageUrl || `${this.cdnConfig.COALITION}/fallback/logo.svg`,
+      imgUrl: dao.imageUrl || `${this.cdnConfig.COALITION}/fallback/logo.svg`,
       color: dao.color ?? '#161616',
     };
-  }
-
-  private coverUrlById(id: number): string {
-    if (this.isSeoulCoalitionId(id)) {
-      return `${this.cdnConfig.COALITION}/${id}/cover.webp`;
-    }
-
-    return `${this.cdnConfig.COALITION}/fallback/cover.webp`;
-  }
-
-  private imageUrlById(id: number): string {
-    if (this.isSeoulCoalitionId(id)) {
-      return `${this.cdnConfig.COALITION}/${id}/logo.svg`;
-    }
-
-    return `${this.cdnConfig.COALITION}/fallback/logo.svg`;
-  }
-
-  private isSeoulCoalitionId(id: number): boolean {
-    return (
-      this.apiConfig.SEOUL_COALITION_ID.find((seoulId) => seoulId === id) !==
-      undefined
-    );
   }
 
   getSeoulCoalitionIds(): readonly number[] {

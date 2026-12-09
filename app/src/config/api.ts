@@ -9,8 +9,8 @@ type ApiConfig = {
   readonly NETWHAT_PREVIEW: ProjectPreview;
 };
 
-export const SEOUL_COALITION_ID = [85, 86, 87, 88];
-export const SEOUL_CAMPUS_ID = 29;
+export const SEOUL_COALITION_ID = [454, 455, 456, 457];
+export const SEOUL_CAMPUS_ID = 69;
 export const FT_LOGIN_MAX_LENGTH = 10;
 export const PROJECT_BASE_URL = 'https://projects.intra.42.fr/projects';
 

@@ -282,13 +282,13 @@ export const findPokemon = (
 
   if (effort === 0 && talent === 0) {
     switch (coalition?.id) {
-      case 85:
+      case 454:
         return POKEMON.PICKACHU;
-      case 86:
+      case 455:
         return POKEMON.BULBASAUR;
-      case 87:
+      case 456:
         return POKEMON.SQUIRTLE;
-      case 88:
+      case 457:
         return POKEMON.CHARMANDER;
       default:
         return POKEMON.PICKACHU;

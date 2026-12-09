@@ -21,7 +21,7 @@ export class LandingService {
   @CacheOnReturn(DateWrapper.MIN * 10)
   async landing(): Promise<Landing> {
     const daysAfterBeginAt = Math.floor(
-      DateWrapper.dateGap(new Date(), new Date('2020-01-20T00:00:00.000Z')) /
+      DateWrapper.dateGap(new Date(), new Date('2024-02-26T00:00:00.000Z')) /
         DateWrapper.DAY,
     );
 
@@ -38,7 +38,7 @@ export class LandingService {
 
     const evalCount = await this.scaleTeamService.evalCount();
 
-    const [trendingProject] =
+    const [trendingProject = null] =
       await this.projectsUserService.currRegisteredCountRanking(1);
 
     return {

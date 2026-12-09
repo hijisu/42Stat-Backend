@@ -1,6 +1,13 @@
 import { registerAs } from '@nestjs/config';
 import { DateWrapper } from 'src/dateWrapper/dateWrapper';
-import { findEnvByKey } from './util/findEnvByKey';
+
+const AWS_DUMMY_SECRET_ID = 'unused-in-local-mode';
+
+const findEnvByKeyOrDummy = (key: string): string => {
+  const value = process.env[key];
+
+  return value ?? AWS_DUMMY_SECRET_ID;
+};
 
 type AwsConfig = {
   REGION: string;
@@ -22,8 +29,12 @@ export const AWS_CONFIG = registerAs('aws', (): AwsConfig => {
     REGION: 'ap-northeast-2',
     CREDENTIAL_TIMEOUT: DateWrapper.MIN * 5,
     CREDENTIAL_RETRY_COUNT: 1,
-    AWS_PROD_FT_CLIENT_SECRET_ID: findEnvByKey('AWS_PROD_FT_CLIENT_SECRET_ID'),
-    AWS_DEV_FT_CLIENT_SECRET_ID: findEnvByKey('AWS_DEV_FT_CLIENT_SECRET_ID'),
+    AWS_PROD_FT_CLIENT_SECRET_ID: findEnvByKeyOrDummy(
+      'AWS_PROD_FT_CLIENT_SECRET_ID',
+    ),
+    AWS_DEV_FT_CLIENT_SECRET_ID: findEnvByKeyOrDummy(
+      'AWS_DEV_FT_CLIENT_SECRET_ID',
+    ),
     AWS_FT_CLIENT_SECRET_KEY,
   };
 });

@@ -7,6 +7,7 @@ type RuntimeConfig = {
   LOCAL: boolean;
   TIMEZONE: string;
   PORT: number;
+  LOCAL_CORS_ORIGIN?: string;
 };
 
 export const RUNTIME_CONFIG_KEY = 'runtime';
@@ -47,5 +48,6 @@ export const RUNTIME_CONFIG = registerAs(RUNTIME_CONFIG_KEY, () => {
     LOCAL,
     TIMEZONE: findEnvByKey('TZ'),
     PORT,
+    LOCAL_CORS_ORIGIN: process.env.LOCAL_CORS_ORIGIN,
   } satisfies RuntimeConfig;
 });

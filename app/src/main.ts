@@ -23,6 +23,9 @@ async function bootstrap() {
           'https://dev.stat.42seoul.kr',
           'https://d1571ej1ecqlkv.cloudfront.net',
           'http://localhost:8080',
+          ...(runtimeConfig.LOCAL_CORS_ORIGIN
+            ? [runtimeConfig.LOCAL_CORS_ORIGIN]
+            : []),
         ],
     methods: ['POST'],
   });

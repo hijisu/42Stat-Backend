@@ -82,7 +82,7 @@ export class ExperienceUserService {
           },
         },
       })
-      .match({ diff: { $ne: null, $lt: 24 } })
+      .match({ diff: { $ne: null, $lt: 36 } })
       .group({
         _id: '$diff',
         value: { $sum: '$experience_users.experience' },
@@ -110,7 +110,7 @@ export class ExperienceUserService {
       Math.ceil(
         DateWrapper.dateGap(new Date(), beginAt) / (DateWrapper.DAY * 30),
       ),
-      24,
+      36,
     );
 
     while (experienceRecords.length <= gapFromBeginAt) {

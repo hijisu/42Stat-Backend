@@ -9,6 +9,9 @@ export class promo {
   promo: number;
 
   @Prop({ required: true })
+  name: string;
+
+  @Prop({ required: true })
   beginAt: Date;
 
   @Prop({ required: true })
